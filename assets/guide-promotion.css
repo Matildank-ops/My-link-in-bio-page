@@ -1,0 +1,44 @@
+.guide-promotion {
+  box-sizing: border-box;
+  margin: 2rem 0;
+  padding: clamp(1.15rem, 3vw, 2rem);
+  border: 1px solid #d9d5ca;
+  border-left: 4px solid #a8451c;
+  border-radius: 12px;
+  background: #fffcf5;
+  color: #18212e;
+  text-align: left;
+  break-inside: avoid;
+}
+.guide-promotion h2 {
+  margin: 0 0 1rem;
+  color: #18212e;
+  font: 500 clamp(1.55rem, 3vw, 2rem)/1.16 Georgia, serif;
+  letter-spacing: -.025em;
+}
+.guide-promotion .offers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .8rem 2rem;
+}
+.guide-promotion p {
+  margin: 0;
+  max-width: 45ch;
+  color: #37434a;
+  font: 400 1rem/1.5 system-ui, sans-serif;
+}
+.guide-promotion a {
+  display: table;
+  margin: 0 0 .2rem;
+  color: #873614;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+.guide-promotion a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.guide-library main > .guide-promotion:first-child { margin-top: 0; }
+@media print {
+  .guide-promotion { background: white; border: 1pt solid #aaa; padding: 10pt; margin: 12pt 0; }
+  .guide-promotion h2 { font-size: 15pt; }
+  .guide-promotion p { font-size: 10pt; }
+}
