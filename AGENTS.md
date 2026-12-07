@@ -15,3 +15,5 @@ This repository publishes the static site at `https://www.gotilda.com/` through 
 Every new or updated website lead magnet should invite readers to [join the Digital Twin Community](https://aimembership.io/c/digital-twin-community/about) and [try TalkingCut](https://talkingcut.com/), Matilda’s AI video editor. Include both links in the guide itself so visitors arriving through a direct link see them. Keep the invitations separate from prompts and other material readers copy.
 
 Run `python3 scripts/guide_promotion.py --write` when adding a guide. Run `python3 scripts/guide_promotion.py` before publishing to check every guide and collection page. The shared copy lives in this script. It leaves legacy redirects alone.
+
+Include both links inside downloadable website lead magnets too. For documents, use clickable links. For exported templates and prompts, keep the offers in a labeled publisher section outside the working text. For planner CSVs, use separate resource columns so the planning rows remain usable. Test the files produced by the download controls.
