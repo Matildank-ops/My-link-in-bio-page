@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Learn AI fundamentals, prompting, creative tools, automation, and how to build your first app in this illustrated beginner guide by Digital Tilda.">
+<title>AI for Beginners | Digital Tilda</title>
+<style>
+:root{--ink:#18212e;--muted:#65707c;--line:#e4e7e9;--paper:#fff;--soft:#f5f6f7;--accent:#a8451c;--warm:#ffa474;--sidebar:284px;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit}a{color:inherit}button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #1d72c6;outline-offset:4px}::selection{background:#ffd6bf;color:#18212e}
+.skip{position:fixed;left:16px;top:-80px;z-index:10;background:#fff;padding:10px 20px}.skip:focus{top:16px}.sidebar{width:var(--sidebar);position:fixed;inset:0 auto 0 0;background:#f7f8f9;border-right:1px solid var(--line);z-index:5;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:12px;padding:30px 26px 25px;text-decoration:none;line-height:1.3}.brand-mark{width:39px;height:39px;border-radius:9px;background:var(--ink);color:var(--warm);display:grid;place-items:center;font-family:monospace;font-size:20px;font-weight:700}.brand strong{display:block;font-size:17px;letter-spacing:-.5px}.brand small{display:block;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);margin-top:5px}.nav-scroll{overflow:auto;padding:0 15px 24px;overscroll-behavior:contain;scrollbar-width:thin}.nav-group{margin:17px 0 25px}.nav-group>p{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;font-weight:700;color:#737c87;margin:0 13px 8px}.nav-group a{display:flex;gap:11px;text-decoration:none;font-size:14px;line-height:1.45;padding:9px 12px;margin:2px 0;border-radius:6px;transition:background .16s;color:#515d69}.nav-num{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;color:#8a929b;padding-top:2px;width:20px;flex-shrink:0}.nav-group a:hover{background:#e9edf0;color:var(--ink)}.nav-group a[aria-current="location"]{background:#f8e4d7;color:#833c1e;font-weight:600}.nav-group a[aria-current="location"] .nav-num{color:#a04c29}.sidebar-foot{margin-top:auto;border-top:1px solid var(--line);padding:15px 27px;font-size:12px;color:#727b86;background:#f7f8f9;line-height:1.5}
+.topbar{margin-left:var(--sidebar);height:66px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:0 42px;position:sticky;top:0;z-index:4;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.topbar-label{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;color:#6a737e}.topbar-actions{display:flex;align-items:center;gap:22px}.edition{font-size:12px;color:#737c87}.print-button,.menu-button{border:1px solid #d7dce1;border-radius:5px;background:#fff;padding:6px 12px;font-size:13px;cursor:pointer;white-space:nowrap;color:var(--ink)}.print-button:hover,.menu-button:hover{background:var(--soft)}.menu-button{display:none}.progress{position:absolute;bottom:-1px;left:0;height:2px;background:#d77645;width:0;transition:width .1s linear}
+main{margin-left:var(--sidebar)}.cover{background:var(--ink);color:#fff;padding:58px 7% 42px;position:relative;overflow:hidden}.cover-label{display:flex;align-items:center;gap:13px;font-size:12px;text-transform:uppercase;letter-spacing:2px;color:#aab5c4}.cover-label:before{content:'';height:1px;width:28px;background:var(--warm)}.cover-grid{display:grid;grid-template-columns:1fr 185px;gap:32px;align-items:end;padding:29px 0 38px}.cover h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(64px,6.6vw,96px);letter-spacing:-4.5px;line-height:1.04;margin:0 0 25px}.cover h1 em{font-style:normal;color:var(--warm)}.cover-subtitle{font-size:clamp(21px,2.1vw,29px);line-height:1.4;max-width:460px;margin:0;color:#e0e5ec;font-weight:350;letter-spacing:-.5px}.cover-index{border-top:1px solid #48515e;padding-top:16px}.cover-index div{display:flex;gap:13px;margin:10px 0;font-size:13px;color:#b6c1ce;align-items:baseline}.cover-index b{color:var(--warm);font-size:11px;font-family:monospace;font-weight:400}.cover-index span{font-size:16px;color:#eef0f4}.cover-bottom{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid #394353;padding-top:23px;font-size:12px;letter-spacing:.2px;color:#abb7c6}.cover-bottom a{color:#ffd0b6;text-decoration:none;font-size:14px;border-bottom:1px solid #8e624c;padding-bottom:2px}
+.reading{max-width:850px;margin:0 auto;padding:0 55px}.intro{padding:58px 0 24px}.intro-label{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:16px}.intro>h2{font-family:Georgia,'Times New Roman',serif;font-size:38px;font-weight:400;line-height:1.2;letter-spacing:-1px;margin:0 0 30px}.intro .prose>p:first-child{font-size:20px;line-height:1.75;color:#394555}.prose p{margin:0 0 21px}.prose h3{font-size:24px;font-weight:650;line-height:1.35;letter-spacing:-.5px;margin:40px 0 17px}.prose h4{font-size:18px;font-weight:700;line-height:1.4;margin:31px 0 15px}.prose strong{font-weight:650;color:#222d3a}.prose ul,.prose ol{padding-left:25px;margin:20px 0 27px}.prose li{padding-left:6px;margin:10px 0}.prose li::marker{color:#b15c35}.prose hr{border:0;border-top:1px solid var(--line);margin:42px 0}.prose a{color:#97502e;text-underline-offset:3px;text-decoration-thickness:1px;overflow-wrap:anywhere}.prose a:hover{color:#502719}.prose code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.84em;background:#f0f2f4;border:1px solid #e8ebee;color:#304760;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}.prose pre{margin:25px 0 30px;padding:45px 22px 22px;border-radius:9px;background:#1d2938;color:#e4edf6;line-height:1.75;position:relative;overflow:auto;box-shadow:0 6px 18px #1524380a}.prose pre:before{content:'COMMAND / EXAMPLE';position:absolute;left:22px;top:15px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:10px;letter-spacing:1.6px;color:#acbace}.prose pre code{font-size:13px;background:none;color:inherit;padding:0;border:0;border-radius:0;overflow-wrap:normal;white-space:pre}.prose blockquote{position:relative;margin:26px 0 30px;padding:40px 25px 22px;background:#f5f8fb;border:1px solid #e2eaf1;border-left:3px solid #547593;border-radius:0 7px 7px 0;font-size:16px;line-height:1.8;color:#334e65}.prose blockquote:before{content:'TRY THIS PROMPT';position:absolute;top:14px;left:25px;font-size:10px;letter-spacing:1.5px;font-weight:700;color:#526e87}.prose blockquote p:last-child{margin-bottom:0}.prose blockquote strong{color:inherit}.table-wrap{overflow:auto;margin:27px 0 32px;border:1px solid var(--line);border-radius:8px;scrollbar-width:thin}.prose table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.65;text-align:left}.prose th{font-size:12px;letter-spacing:.25px;background:#f1f3f5;color:#4b5968;font-weight:700;padding:15px 18px;border-bottom:1px solid #dfe4e8}.prose td{padding:15px 18px;border-bottom:1px solid #e8ebee;vertical-align:top;min-width:130px}.prose tr:last-child td{border-bottom:0}.prose tbody tr:nth-child(even){background:#fafbfc}.prose td:first-child{min-width:150px}.prose td code{font-size:12px}
+.chapter{padding:57px 0 14px;border-top:1px solid #dce1e5;margin-top:43px;scroll-margin-top:90px}.chapter-heading{margin-bottom:34px}.eyebrow{display:flex;justify-content:space-between;gap:20px;margin-bottom:17px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#79818a}.eyebrow span:first-child{color:var(--accent);font-weight:700}.chapter-heading h2{font-family:Georgia,'Times New Roman',serif;font-size:44px;letter-spacing:-1.35px;font-weight:400;line-height:1.15;margin:0;max-width:620px}.appendix .chapter-heading h2{font-size:36px}.appendix .prose{font-size:16px}.page-end{border-top:1px solid var(--line);margin-top:60px;padding:37px 0 55px;display:flex;justify-content:space-between;align-items:center;color:#717b86;font-size:12px}.page-end a{font-size:14px;color:var(--accent);text-underline-offset:4px}.scrim{display:none}
+@media(min-width:1600px){.cover{padding-left:max(8%,calc((100% - 740px)/2));padding-right:max(8%,calc((100% - 740px)/2))}}
+@media(max-width:1120px){:root{--sidebar:252px}.brand{padding-left:22px}.nav-group a{font-size:13px}.reading{padding:0 38px}.cover{padding:45px 38px 34px}.cover-grid{grid-template-columns:1fr}.cover-index{display:none}.cover h1{font-size:77px}.topbar{padding:0 28px}}
+@media(max-width:800px){:root{--sidebar:0px}html{scroll-padding-top:84px}.sidebar{width:286px;transform:translateX(-100%);transition:transform .22s;z-index:7}.sidebar.open{transform:translateX(0)}.scrim.visible{display:block;position:fixed;inset:0;background:#13203370;z-index:6;backdrop-filter:blur(3px)}.topbar{padding:0 22px;height:61px}.topbar-label{display:none}.menu-button{display:block}.edition{font-size:11px}.topbar-actions{gap:13px}.cover{padding:38px 30px 31px}.cover-grid{padding-top:26px;padding-bottom:31px}.cover h1{font-size:80px;letter-spacing:-4px}.cover-subtitle{font-size:25px;max-width:440px}.cover-bottom{font-size:11px}.reading{max-width:760px;padding:0 32px}.chapter{scroll-margin-top:80px}.chapter-heading h2{font-size:39px}.nav-group a{font-size:14px}}
+@media(max-width:440px){body{font-size:16px;line-height:1.8}.topbar{padding:0 16px}.edition{display:none}.cover{padding:32px 24px 27px}.cover h1{font-size:67px;letter-spacing:-3.5px}.cover-label{font-size:10px;letter-spacing:1.4px}.cover-subtitle{font-size:23px}.cover-bottom{align-items:flex-start;gap:13px;flex-direction:column}.reading{padding:0 24px}.intro{padding-top:40px}.intro>h2{font-size:33px}.intro .prose>p:first-child{font-size:18px}.chapter{padding-top:40px;margin-top:33px}.chapter-heading h2{font-size:35px;letter-spacing:-.8px}.prose h3{font-size:22px}.prose pre{margin-left:-4px;margin-right:-4px;padding-left:17px;padding-right:17px}.prose pre code{font-size:12px}.prose blockquote{padding-left:20px;padding-right:18px}.prose blockquote:before{left:20px}.prose td,.prose th{padding:12px}.page-end{gap:15px;align-items:flex-start}.page-end span{max-width:200px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+@media print{@page{size:A4;margin:19mm 18mm}body{font-size:10.5pt;line-height:1.65;background:#fff;color:#111}.sidebar,.topbar,.scrim,.skip,.page-end a{display:none!important}main{margin:0}.reading{max-width:none;padding:0}.cover{background:#fff!important;color:#111;padding:25mm 0 22mm;break-after:page}.cover-label,.cover-subtitle,.cover-bottom,.cover-index span{color:#333}.cover h1{font-size:70pt;color:#111}.cover h1 em{color:#a8451c}.cover-grid{grid-template-columns:1fr}.cover-index{display:none}.cover-bottom{border-color:#ccc}.cover-bottom a{display:none}.intro{padding-top:0}.intro>h2{font-size:25pt}.intro .prose>p:first-child{font-size:12pt}.chapter{break-before:page;margin-top:0;padding-top:0;border-top:0}.chapter-heading h2{font-size:28pt}.chapter-heading{break-after:avoid}.prose h3{font-size:16pt;break-after:avoid}.prose h4{font-size:12pt;break-after:avoid}.prose p{orphans:3;widows:3}.prose pre{white-space:pre-wrap;box-shadow:none;background:#f1f3f5!important;color:#111;padding-top:32px;break-inside:avoid;border:1px solid #ddd}.prose pre code{white-space:pre-wrap;overflow-wrap:anywhere;font-size:8.5pt}.prose pre:before{color:#555}.prose blockquote{background:#f6f7f8!important;break-inside:avoid;font-size:10pt}.table-wrap{overflow:visible}.prose table{font-size:9pt}.prose th,.prose td{min-width:0!important;padding:9px}.prose tr{break-inside:avoid}.prose a{color:#333}.appendix .prose{font-size:10pt}.page-end{margin-top:25px;padding-bottom:0}.eyebrow{font-size:8pt}.eyebrow span:last-child{display:none}}
+
+.cover-art{margin:0;align-self:center}.cover-art img{display:block;width:100%;height:auto;border-radius:16px}.cover-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:35px;align-items:center}.cover-index{display:none}.visual-panel,.editorial-illustration{margin:0 0 38px;border:1px solid #dfe5e9;border-radius:12px;overflow:hidden;background:#f8fafb}.visual-panel{padding:25px}.visual-kicker{font-size:11px;font-weight:700;color:#97502e;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px}.visual-title{font-family:Georgia,'Times New Roman',serif;font-size:26px;font-weight:400;letter-spacing:-.5px;line-height:1.25;margin:0 0 27px}.visual-panel figcaption,.editorial-illustration figcaption{font-size:13px;line-height:1.65;color:#617181;border-top:1px solid #e1e6eb;padding-top:17px;margin-top:23px}.editorial-illustration{background:#fff}.editorial-illustration img{width:100%;height:auto;max-height:360px;object-fit:contain;display:block;background:#fff}.editorial-illustration figcaption{margin:0;padding:16px 22px;background:#f8fafb}.flow-diagram{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:0;margin:0}.flow-diagram li{position:relative;border-top:2px solid #d4dee6;padding:15px 0 0}.flow-diagram li:not(:last-child):after{content:'→';position:absolute;right:-13px;top:-15px;color:#a95934;background:#f8fafb;font-size:18px}.step-number{display:block;color:#a7552f;font-family:monospace;font-size:12px;margin-bottom:9px}.flow-diagram strong{font-size:15px}.flow-diagram p{font-size:13px;line-height:1.65;margin:7px 0 0;color:#5a6c7c}.return-loop{border:1px dashed #aebdc9;border-radius:7px;margin-top:22px;padding:9px 14px;font-size:13px;color:#50677b}.return-loop span{font-size:21px;margin-right:8px;vertical-align:middle}.map-origin,.repo-node{background:#1d2b3b;color:#fff;width:max-content;max-width:100%;margin:0 auto;text-align:center;padding:10px 26px;border-radius:8px;font-size:16px;font-weight:600}.map-branches{display:grid;grid-template-columns:3fr 1.4fr;gap:17px;padding-top:26px;position:relative}.map-branches:before{content:'';position:absolute;left:50%;top:0;width:1px;height:26px;background:#aebac5}.map-zone{border:1px solid #d5dee5;border-radius:8px;background:#fff;padding:14px}.zone-label{font-size:11px;text-transform:uppercase;letter-spacing:.65px;color:#62798d;display:block;margin-bottom:13px}.interface-options{display:flex;gap:14px}.interface-options>div{flex:1}.interface-options b{font-size:14px;display:block}.interface-options small{display:block;font-size:12px;line-height:1.6;color:#677585;margin-top:5px}.cloud-zone{background:#fdf1e9;border-color:#edccba}.cloud-zone .zone-label{color:#945132}.request-node{text-align:center;border:1px solid #cad5de;background:#fff;border-radius:8px;padding:15px}.node-tag{font-size:11px;letter-spacing:.7px;text-transform:uppercase;display:block;margin-bottom:5px;color:#6b7d8d}.request-node strong{font-size:16px}.approval-questions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:17px 0}.approval-questions span{font-size:12px;padding:5px 10px;background:#e9eff4;border-radius:30px;color:#455e74}.decision-branches{display:grid;grid-template-columns:1fr 1fr;gap:13px}.decision{display:flex;gap:13px;align-items:flex-start;padding:17px;border:1px solid #d9e2e8;background:#fff;border-radius:8px}.decision b{font-size:14px}.decision p{font-size:13px;line-height:1.65;color:#607080;margin:5px 0 0}.decision-symbol{font-size:23px;color:#54748c;line-height:1.4}.pause{background:#fff3e9;border-color:#efd4c1}.pause .decision-symbol{color:#a95d31}.checkpoint-diagram{list-style:none;padding:0;margin:0}.checkpoint-diagram li{position:relative;padding:0 0 25px 28px;display:flex;align-items:center;gap:14px;border-left:2px solid #bdcbd6;margin-left:7px}.checkpoint-diagram li:last-child{border-color:transparent;padding-bottom:0}.checkpoint-dot{width:14px;height:14px;border-radius:50%;background:#f8fafb;border:3px solid #6f8b9f;position:absolute;top:6px;left:-8px}.checkpoint-save .checkpoint-dot{background:#d78b5e;border-color:#d78b5e}.checkpoint-diagram b{font-size:15px}.checkpoint-diagram p{font-size:13px;margin:3px 0 0;color:#637587;line-height:1.6}.checkpoint-badge{font-size:11px;color:#96512c;border:1px solid #e9c6af;border-radius:5px;padding:5px 9px;background:#fff3e9;margin-left:auto;white-space:nowrap}.memory-diagram{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.memory-diagram>div{border:1px solid #dce4ea;border-radius:8px;padding:17px;background:#fff}.memory-diagram>div:nth-child(2){border-top:3px solid #db9266;padding-top:15px}.memory-tag{font-size:10px;text-transform:uppercase;letter-spacing:.55px;color:#718494;display:block}.memory-diagram h4{font-size:16px;line-height:1.4;margin:10px 0}.memory-diagram p{font-size:13px;line-height:1.65;color:#4d6579;margin:0 0 13px}.memory-diagram small{font-size:12px;line-height:1.6;display:block;color:#788693;border-top:1px solid #e6ebee;padding-top:10px}.memory-diagram code,.toolkit-diagram code{font-size:12px;color:#9b5430;overflow-wrap:anywhere}.toolkit-diagram{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.toolkit-diagram>div{border:1px solid #dce4ea;border-radius:8px;background:#fff;padding:17px}.tool-symbol{display:flex;width:35px;height:35px;align-items:center;justify-content:center;color:#9a552f;background:#fff0e5;border-radius:7px;font-family:Georgia,serif;font-size:23px}.toolkit-diagram h4{font-size:16px;margin:12px 0 7px;line-height:1.3}.toolkit-diagram p{font-size:13px;line-height:1.65;color:#526b7e;margin:0 0 12px}.tool-example{font-size:11px;line-height:1.5;color:#798591;display:block}.repo-node strong{font-size:16px}.repo-node .node-tag{color:#b3c5d2}.worktree-branches{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:31px}.worktree-branches:before{position:absolute;content:'';top:-20px;left:25%;right:25%;height:20px;border:1px solid #a4b7c7;border-bottom:0}.worktree-branches:after{position:absolute;content:'';top:-31px;left:50%;height:11px;border-left:1px solid #a4b7c7}.worktree-branches>div{background:#fff;border:1px solid #d3dfe7;border-radius:8px;padding:20px}.branch-tag{font-size:10px;letter-spacing:.6px;text-transform:uppercase;color:#7a8590}.worktree-branches h4{font-size:18px;font-weight:600;margin:8px 0}.worktree-branches p{font-size:13px;line-height:1.6;color:#617789;margin:0}.merge-node{text-align:center;background:#fff1e6;border:1px solid #e7c9b4;border-radius:8px;padding:14px;margin-top:26px;position:relative}.merge-node:before{content:'';position:absolute;left:50%;height:26px;top:-27px;border-left:1px dashed #aeb9c3}.merge-node strong{font-size:15px;color:#8f4e2f}.merge-node span{font-size:12px;color:#987461;display:block;margin-top:3px}
+@media(max-width:1120px){.cover-grid{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:20px}.cover h1{font-size:70px}.cover-subtitle{font-size:23px}.visual-panel{padding:21px}.flow-diagram{gap:12px}.toolkit-diagram{grid-template-columns:repeat(2,minmax(0,1fr))}.memory-diagram{grid-template-columns:1fr}.memory-diagram>div{display:grid;grid-template-columns:1fr 1.3fr;gap:5px 20px}.memory-tag{grid-column:1/-1}.memory-diagram h4{margin:5px 0}.memory-diagram p{margin:5px 0}.memory-diagram small{grid-column:1/-1}.map-branches{grid-template-columns:1fr}.interface-options{justify-content:space-between}}
+@media(max-width:800px){.cover-grid{grid-template-columns:1fr 1fr}.cover-art{max-width:330px;margin:0 auto}.cover h1{font-size:70px}.visual-title{font-size:25px}.map-branches{grid-template-columns:3fr 1.4fr}}
+@media(max-width:580px){.cover-grid{grid-template-columns:1fr;padding-bottom:22px}.cover-art{width:100%;max-width:310px}.cover h1{font-size:67px}.cover-subtitle{font-size:23px}.visual-panel{padding:20px 17px}.visual-title{font-size:25px}.flow-diagram{grid-template-columns:1fr 1fr;gap:22px 20px}.flow-diagram li:nth-child(2):after{display:none}.flow-diagram strong{font-size:15px}.flow-diagram p{font-size:13px}.map-branches{grid-template-columns:1fr}.decision-branches{grid-template-columns:1fr}.checkpoint-diagram li{display:block}.checkpoint-badge{display:inline-block;margin-top:10px;white-space:normal}.memory-diagram>div{display:block}.memory-diagram h4{margin:9px 0}.memory-diagram p{margin:0 0 13px}.toolkit-diagram{gap:9px}.toolkit-diagram>div{padding:13px}.toolkit-diagram h4{font-size:15px}.toolkit-diagram p{font-size:12px}.worktree-branches{gap:12px}.worktree-branches>div{padding:14px}.worktree-branches h4{font-size:16px}.branch-tag{font-size:9px}.visual-panel figcaption,.editorial-illustration figcaption{font-size:12px}.interface-options b{font-size:13px}.interface-options small{font-size:11px}}
+@media print{.cover-grid{grid-template-columns:1fr 1fr;gap:20px}.cover h1{font-size:58pt}.cover-art{max-width:260px}.visual-panel,.editorial-illustration{break-inside:avoid;margin-bottom:24px}.visual-panel{padding:17px}.visual-title{font-size:19pt}.visual-panel figcaption,.editorial-illustration figcaption{font-size:9pt}.flow-diagram{grid-template-columns:repeat(4,minmax(0,1fr))}.memory-diagram,.toolkit-diagram{grid-template-columns:repeat(3,minmax(0,1fr))}.memory-diagram>div{display:block}.map-branches{grid-template-columns:3fr 1.4fr}.editorial-illustration img{max-height:270px}.chapter-heading{break-after:avoid}.step-number,.flow-diagram strong,.flow-diagram p,.memory-diagram p,.toolkit-diagram p{font-size:9pt}.cover-art img{max-height:230px;object-fit:contain}}
+@media screen{.flow-diagram p,.decision p,.checkpoint-diagram p,.memory-diagram p,.toolkit-diagram p,.worktree-branches p{font-size:14px}.interface-options small,.return-loop{font-size:13px}}
+.chapter{scroll-margin-top:0}@media(max-width:800px){.sidebar{visibility:hidden}.sidebar.open{visibility:visible}}
+.prose .guide-prompt:before{content:none}
+.prose .guide-prompt{padding-top:18px}
+.guide-prompt-label{display:block;margin-bottom:7px;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#526e87}
+.prose .community-note{background:#fdf3ec;border:1px solid #f0d9ca;border-left:3px solid var(--accent);border-radius:0 8px 8px 0;margin:29px 0;padding:17px 21px}
+.prose .community-note p{margin:6px 0 0}
+.community-note a{font-weight:650}
+.prose .flow-diagram{padding:0;margin:0}
+.prose .flow-diagram li{margin:0;padding:12px 0 0}
+.prose .flow-diagram p{margin:7px 0 0}
+.prose tbody th{background:transparent;vertical-align:top;font-size:inherit;letter-spacing:0;color:inherit}
+.prose tbody tr:last-child th{border-bottom:0}
+.editorial-illustration{margin-top:30px}
+@media screen and (min-width:581px) and (max-width:1120px){
+  .cover h1{font-size:clamp(52px,6.4vw,70px)}
+}
+@media screen and (max-width:360px){
+  .cover h1{font-size:clamp(44px,18vw,67px)}
+  .prose .flow-diagram{grid-template-columns:1fr;gap:16px}
+  .prose .flow-diagram li:after{display:none}
+}
+@media print{
+  .chapter{break-before:auto;margin-top:23pt;padding-top:17pt;border-top:1px solid #dce1e5}
+  .prose li{break-inside:avoid}
+  .prose h3{margin-top:26px}
+  .chapter-heading{margin-bottom:20px}
+  .prose .community-note{break-inside:avoid}
+  .table-wrap,.visual-panel,.editorial-illustration{max-width:100%}
+  .prose .flow-diagram{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+</style>
+<link rel="canonical" href="https://www.gotilda.com/guides/ai-for-beginners/">
+<link rel="icon" href="/assets/brand/favicon.png?v=2">
+<link rel="stylesheet" href="/assets/guide-promotion.css">
+</head>
+<body>
+<a class="skip" href="#reading">Skip to guide</a>
+<div class="scrim" aria-hidden="true"></div>
+<aside class="sidebar" id="contents" aria-label="Table of contents">
+  <a class="brand" href="#cover"><span class="brand-mark" aria-hidden="true">AI</span><span><strong>AI for Beginners</strong><small>Digital Tilda</small></span></a>
+  <nav class="nav-scroll" aria-label="Chapters"><div class="nav-group"><p>Start here</p><a href="#understand-ai" data-section="understand-ai"><span class="nav-num">01</span><span>Understand AI</span></a><a href="#better-prompts" data-section="better-prompts"><span class="nav-num">02</span><span>Write Better Prompts</span></a></div>
+<div class="nav-group"><p>Work with AI</p><a href="#workspace" data-section="workspace"><span class="nav-num">03</span><span>Set Up Your AI Workspace</span></a><a href="#connect-tools" data-section="connect-tools"><span class="nav-num">04</span><span>Connect AI to Your Tools</span></a><a href="#create-media" data-section="create-media"><span class="nav-num">05</span><span>Create With AI</span></a></div>
+<div class="nav-group"><p>Automate and build</p><a href="#agents-automation" data-section="agents-automation"><span class="nav-num">06</span><span>Use Agents and Automation</span></a><a href="#first-app" data-section="first-app"><span class="nav-num">07</span><span>Build Your First App</span></a><a href="#next-project" data-section="next-project"><span class="nav-num">08</span><span>Choose Your Next Project</span></a></div>
+<div class="nav-group"><p>Reference</p><a href="#sources" data-section="sources"><span class="nav-num">A</span><span>Sources and Product Guides</span></a></div></nav>
+  <div class="sidebar-foot"><a href="/guides/">← All Digital Tilda guides</a><br>Beginner edition</div>
+</aside>
+<header class="topbar">
+  <button class="menu-button" type="button" aria-controls="contents" aria-expanded="false">☰ &nbsp; Contents</button>
+  <span class="topbar-label">Your beginner's guide to AI</span>
+  <div class="topbar-actions"><span class="edition">December 2026</span><button class="print-button" type="button">Print / Save PDF</button></div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+<main>
+  <header class="cover" id="cover">
+    <div class="cover-label">A practical guide by Digital Tilda</div>
+    <div class="cover-grid">
+      <div><h1>AI for<br><em>Beginners</em></h1><p class="cover-subtitle">From your first prompt<br>to your first app.</p></div>
+      <figure class="cover-art"><img src="beginner-cover.webp" width="1050" height="1050" alt="A paper-cut illustration of a woman at a laptop with symbols for conversation, images, and workflows." fetchpriority="high" decoding="async"></figure>
+    </div>
+    <div class="cover-bottom"><span>8 chapters &nbsp; / &nbsp; Practice prompts &nbsp; / &nbsp; First app project</span><a href="#understand-ai">Begin Chapter 01</a></div>
+  </header>
+  <div class="reading" id="reading" tabindex="-1">
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="intro-label">Before you begin</div>
+      <h2 id="intro-title">Start with something you do already</h2>
+      <div class="prose">
+        <p>Bring a task you know well, such as writing a caption, reviewing your notes, or planning a job search. You’ll use it to learn how AI responds, how to give it useful context, and how to check its work.</p>
+        <p>The guide starts with the vocabulary you’ll hear in any AI app. Then you’ll practice writing prompts, organizing work, and trying creative and automated tools. By the end you’ll have a plan you can follow to build, test, and share a small habit tracker. A chat assistant and a short sample of your own writing are enough to start.</p>
+      </div>
+    </section>
+
+<section class="chapter" id="understand-ai" aria-labelledby="understand-ai-title">
+  <header class="chapter-heading">
+    <div class="eyebrow"><span>Chapter 01</span><span>4 min read</span></div>
+    <h2 id="understand-ai-title">Understand AI</h2>
+  </header>
+  <div class="prose"><p>Artificial intelligence is a broad name for computer systems that perform tasks such as recognizing a face, predicting traffic, recommending a film, or answering a question in everyday language. You already use AI when a streaming app recommends what to watch or a map app estimates how long a drive will take.</p>
+<p><strong>Generative AI</strong> creates an output from an instruction or example. A writing assistant drafts an email, an image generator creates a picture, and a voice tool turns a script into audio. You can start with the same kind of plain language you would use in a text message.</p>
+<h3>What a large language model does</h3>
+<p>A <strong>large language model</strong>, or <strong>LLM</strong>, is a model trained on large amounts of material to learn patterns in language. When it generates text, it uses your request and the available context to predict a sequence of small units called <em>tokens</em>. Those patterns help it explain ideas, summarize passages, write drafts, and reason through some problems. A fluent answer can still contain mistakes.</p>
+<p>When you ask an assistant to summarize your notes, the model can work from the text you provide. When you ask it for today's exchange rate or a recent news story, it needs access to an up-to-date source. Some AI apps can search or retrieve information through tools. Check whether the answer shows evidence of a search and whether that evidence supports the claim.</p>
+<h3>The app and the model</h3>
+<p>The <strong>app</strong> is where you type, upload files, or choose tools. The <strong>model</strong> is the engine that processes the request. ChatGPT is an app, and GPT is a family of models that can power it. The same app may offer several models or pick one automatically. A fast model is often enough for rewriting a short email. A model optimized for reasoning can be worth trying on a plan with competing constraints. Image generation and coding may also use specialized capabilities.</p>
+<div class="table-wrap" role="region" aria-label="AI assistant comparison" tabindex="0"><table><thead><tr><th scope="col">Assistant</th><th scope="col">A first task to try</th><th scope="col">What to compare</th></tr></thead><tbody>
+<tr><th scope="row">ChatGPT</th><td>Brainstorm explanations or captions for a familiar topic.</td><td>How many ideas could you actually use?</td></tr>
+<tr><th scope="row">Claude</th><td>Revise a long draft, summarize a document, or explain a piece of code.</td><td>Did it follow the source and preserve important details?</td></tr>
+<tr><th scope="row">Gemini</th><td>Try a writing or planning task you already do in the Google ecosystem.</td><td>Does it fit the way you work and handle the context you supplied?</td></tr>
+</tbody></table></div>
+<p>These assistants overlap. To choose a starting point, run the <em>same</em> task in each assistant you can access. Score the answers on accuracy, how closely they followed the brief, and how much editing you needed. Compare with sample material you can safely share.</p>
+<h3>Tokens, context windows, and usage limits</h3>
+<p>A <strong>token</strong> can be a word, part of a word, punctuation, or another small unit. The count varies by model and language. Long passages, repeated chat history, or large files can take more processing capacity than a short question. Developers using an <strong>API</strong>, an interface that lets software call a model, may pay based on tokens used. Consumer apps can also have separate message, tool, or file quotas.</p>
+<p>A <strong>context window</strong> is the amount of information a model can work with at one time. Think of it as a desk. Your prompt, relevant earlier messages, and any retrieved material take up space. An app may shorten or omit some older material as a conversation grows. If details start to drift, ask for a concise project summary, verify it, and bring the summary and essential references into a fresh chat. Use separate chats for unrelated work.</p>
+<h3>Hallucinations and how to check them</h3>
+<p>A <strong>hallucination</strong> is a plausible-looking claim the AI generated without a reliable factual basis. It might invent a study, attach a real link to the wrong claim, or give you a convincing statistic with the wrong date. Better prompts can help surface uncertainty, and you still need to check the output.</p>
+<ol><li><strong>Find what needs checking.</strong> Highlight names, numbers, quotes, dates, and any claim that matters to the decision.</li><li><strong>Open the underlying source.</strong> Prefer an original paper, official instruction, or primary record. Confirm the source actually says what the AI attributed to it.</li><li><strong>Resolve discrepancies.</strong> Drop unsupported claims, correct errors, and use a qualified professional for consequential medical, legal, or financial decisions.</li></ol>
+<blockquote class="guide-prompt"><span class="guide-prompt-label">Try it</span><p>Summarize these notes in five bullets. Separate what the notes say from your inferences. Flag any number or claim that would need a source before I publish it. Use the notes below.<br>[Paste a short, shareable passage.]</p></blockquote>
+<p><strong>Check your understanding.</strong> Pick one bullet and find the sentence that supports it. If you cannot point to a sentence, decide whether the bullet is a reasonable inference or needs to be removed.</p>
+</div>
+</section>
+<section class="chapter" id="better-prompts" aria-labelledby="better-prompts-title">
+  <header class="chapter-heading">
+    <div class="eyebrow"><span>Chapter 02</span><span>3 min read</span></div>
+    <h2 id="better-prompts-title">Write Better Prompts</h2>
+  </header>
+  <div class="prose"><p>A <strong>prompt</strong> is an instruction or question you give an AI. Start with the outcome you want. “Write me a caption” leaves the audience, purpose, and tone open. “Write a friendly Instagram caption for a fragrance-free moisturizer launch, aimed at busy adults, under 70 words” gives the assistant a target it can work toward.</p>
+<h3>Use role, task, context, and format</h3>
+<figure class="visual-panel"><div class="visual-title">Four parts of a useful prompt</div><ol class="flow-diagram">
+<li><strong>Role</strong><p>What perspective would help?</p></li><li><strong>Task</strong><p>What should the assistant produce?</p></li><li><strong>Context</strong><p>What does it need to know?</p></li><li><strong>Format</strong><p>How should the answer arrive?</p></li>
+</ol><figcaption>A simple task can use a short prompt. Add details when they would change the answer.</figcaption></figure>
+<blockquote class="guide-prompt"><span class="guide-prompt-label">Copy and adapt</span><p>Act as a career coach. Create a 30-day job search plan for someone moving from customer service into an entry-level tech support role. I can spend two hours a day and already know how to handle difficult customer conversations. Present it in a table with the day, action, time budget, and a clear sign of completion. Flag any steps that depend on my location.</p></blockquote>
+<p>Giving the assistant a role sets a perspective. Your constraints do the rest. Here, two hours a day is a real limit. A completion column makes each action easy to check. Asking it to flag location-dependent advice gives you something to verify.</p>
+<h3>Give the AI enough context to work</h3>
+<p><strong>Context engineering</strong> is the practice of deciding what information the AI should have when it works. A prompt is one way to provide context. So are a product brief, a spreadsheet of previous results, a sample of your writing, or a set of project instructions. Choose material that helps the assistant make the decision in front of it.</p>
+<p>For a marketing plan, include the product, audience, objective, budget, past results, and important restrictions. If you have a useful document, share the relevant excerpt or attach an authorized copy and point to the sections that matter. Remove personal details and secrets the assistant does not need. Label sample material as an example so it does not get treated as current fact.</p>
+<blockquote class="guide-prompt"><span class="guide-prompt-label">Give it a brief</span><p>Use the product brief and last month's campaign summary to suggest three ideas for introducing our moisturizer to people with busy morning routines. Our goal is email sign-ups and we have no paid ad budget. For each idea give the channel, one sample hook, and how to measure it. Ask about any missing detail that would change the plan.</p></blockquote>
+<h3>Revise one thing at a time</h3>
+<ol><li>Read the first answer and pick the issue that matters most, such as made-up details, a broad audience, or the wrong length.</li><li>Give pointed feedback. “Keep the three ideas. Rewrite them for existing customers and use the offer wording from the brief exactly.”</li><li>Compare the revision with the source. Save the prompt and the good example if you expect to repeat the job.</li></ol>
+<p><strong>Practice.</strong> Write a one-line request for a task you do every week. Run it once, then add the audience, one example, and a format. Compare which answer would take less work to use.</p>
+</div>
+</section>
+<section class="chapter" id="workspace" aria-labelledby="workspace-title">
+  <header class="chapter-heading">
+    <div class="eyebrow"><span>Chapter 03</span><span>3 min read</span></div>
+    <h2 id="workspace-title">Set Up Your AI Workspace</h2>
+  </header>
+  <div class="prose"><p>As you use AI for more tasks, your work gets easier to manage when you give different kinds of information a home.</p>
+<div class="table-wrap" role="region" aria-label="Ways to organize AI context" tabindex="0"><table><thead><tr><th scope="col">Feature</th><th scope="col">Use it for</th><th scope="col">Example</th></tr></thead><tbody>
+<tr><th scope="row">Current chat</th><td>The task at hand and its latest details</td><td>Today's topic and the deadline for a draft.</td></tr>
+<tr><th scope="row">Memory</th><td>Useful preferences the assistant can recall across chats where enabled</td><td>You write for first-time business owners.</td></tr>
+<tr><th scope="row">Custom instructions</th><td>Standing directions you write about how to respond</td><td>Use plain English and flag missing facts.</td></tr>
+<tr><th scope="row">Project</th><td>Related chats, files, and instructions for one area of work</td><td>Your newsletter calendar, brand brief, and drafts.</td></tr>
+<tr><th scope="row">Skill</th><td>A reusable procedure and reference material for a specific job</td><td>Draft and check a newsletter using the same editorial steps.</td></tr>
+</tbody></table></div>
+<h3>Set memory and custom instructions</h3>
+<p>Where available, <strong>memory</strong> can personalize answers across chats. Review what your account remembers and remove outdated or sensitive details. Keep passwords, payment information, and private client facts out of memory. Supply critical details in the current chat even if the assistant has seen them before. Memory behavior and controls vary by product and account.</p>
+<p><strong>Custom instructions</strong> are directions you deliberately set for day-to-day responses. Look in your assistant's settings for personalization or instructions. Start with short preferences that apply broadly. Put project-specific rules in the project or relevant chat.</p>
+<blockquote class="guide-prompt"><span class="guide-prompt-label">Example custom instructions</span><p>Use simple English and give one practical example for unfamiliar concepts. Match my requested format. When a missing detail would affect the result, ask a short question or clearly label your assumption. Keep my tone conversational.</p></blockquote>
+<h3>Start a project for one ongoing goal</h3>
+<p>A <strong>project</strong> is a workspace for a continuing activity. You might have one for learning, another for your business, and a third for content. Start with a “Newsletter” project in an assistant that supports projects. Add your editorial brief, one approved sample, and a short project instruction such as “Use the style guide and flag uncited statistics.” Start a fresh chat for each issue to keep the drafting history easy to follow.</p>
+<h3>Turn a repeatable process into a skill</h3>
+<p>A <strong>Claude Skill</strong> gives the assistant a reusable procedure for a particular task. Think of it as a small training manual. The newsletter project holds the ongoing work. A newsletter skill describes how to produce a new issue each time.</p>
+<ol><li>Draft one newsletter with Claude and revise it until you can explain why it works.</li><li>Ask Claude to turn the approved process into a skill with required inputs, steps, style rules, and an example. Include what to do when an input is missing.</li><li>In an environment that supports skills, try it on a different brief. Check the structure, tone, and facts against your original criteria. Adjust the instructions before relying on it regularly.</li></ol>
+<blockquote class="guide-prompt"><span class="guide-prompt-label">Capture a process</span><p>Turn our approved newsletter process into a reusable skill. Document the inputs, drafting order, tone, formatting, and pre-send checks. Include one short labeled example. If a date, price, or claim is missing, the process should flag it for my review.</p></blockquote>
+<p><strong>Practice.</strong> Choose one recurring task. Decide which details belong in the project, which steps belong in a reusable skill, and which inputs change each time.</p>
+</div>
+</section>
+<section class="chapter" id="connect-tools" aria-labelledby="connect-tools-title">
+  <header class="chapter-heading">
+    <div class="eyebrow"><span>Chapter 04</span><span>2 min read</span></div>
+    <h2 id="connect-tools-title">Connect AI to Your Tools</h2>
+  </header>
+  <div class="prose"><p>A <strong>connector</strong>, sometimes called an app or integration, lets an assistant access information or actions in another service you authorize. With the right connection, it may find a Drive document or retrieve calendar events. This can spare you repeated copying and pasting. Available services and actions vary, so read what the connection can access before enabling it.</p>
+<h3>Try one read-only task</h3>
+<ol><li>Pick a service you use regularly and locate its connector in your assistant.</li><li>Check the account, the access requested, and whether it includes actions such as editing or sending. Choose the narrowest access available for the task.</li><li>Ask for a specific document or event. Verify the title, date, and details against the original. Review or disconnect access when you no longer need it.</li></ol>
+<blockquote class="guide-prompt"><span class="guide-prompt-label">Try it with a connector</span><p>Find my latest approved newsletter brief in the connected Drive folder [folder name]. Return the title, link, audience, and publication goal. If several files match, list the candidates for me to choose from.</p></blockquote>
+<h3>What MCP does</h3>
+<p><strong>Model Context Protocol</strong>, or <strong>MCP</strong>, is an open standard that gives AI apps a common way to connect to outside tools and information. Think of a common plug design. The app and tool still need to support the connection, and access still depends on permission. An MCP connection might expose a file search, a database lookup, or an action in a work app.</p>
+<p>A connector is the integration you use. MCP is one standard an integration can use behind the scenes. As a beginner, you can use a supported connector without setting up an MCP server, the software that makes tools or data available to a compatible assistant. Before authorizing an unfamiliar connection, identify who provides it and what it can read or change.</p>
+<p><strong>Practice.</strong> Consider the difference between “find my next meeting” and “reschedule my next meeting.” Which information and actions would the assistant need for each? Start with retrieval and keep consequential changes under your review.</p>
+</div>
+</section>
+<section class="chapter" id="create-media" aria-labelledby="create-media-title">
+  <header class="chapter-heading">
+    <div class="eyebrow"><span>Chapter 05</span><span>2 min read</span></div>
+    <h2 id="create-media-title">Create With AI</h2>
+  </header>
+  <div class="prose"><p>Generative tools can turn a description into an image, a script into speech, and a photo into a moving clip. Choose the medium that serves your idea. A simple image can explain a product, a voiceover can make a lesson easier to follow, and a short clip can show motion a still image cannot.</p>
+<div class="creative-previews">
+<h3>Image creation</h3>
+<p>Image tools in assistants such as ChatGPT or Gemini can generate visuals from a description. A perfume business might explore how its product would look in a studio scene with warm lighting. Other uses include thumbnails, campaign concepts, and character ideas.</p>
+<h3>Image editing</h3>
+<p>AI image editors can change a background, remove a distracting object, or help clean up an old photo. A simple example is replacing a busy background with a plain studio backdrop. Review how the edit affects important details such as a face or product label.</p>
+<h3>Video creation</h3>
+<p>Tools such as Kling, Veo, and Runway can generate clips from text or a still image. Turning a city photo into a brief shot with gentle camera movement is one example. Creators use these clips for ads, stories, and social videos.</p>
+</div>
+<div class="callout community-note"><strong>Go further with Digital Tilda</strong><p>Explore advanced visual production, avatar creation, and digital-twin workflows inside the paid Digital Twin Community.</p><p><a href="https://aimembership.io/c/digital-twin-community/about">Explore the Digital Twin Community</a></p></div>
+<h3>Make a basic voiceover from a script</h3>
+<p><strong>Text-to-speech</strong> converts written words into spoken audio. A tool such as ElevenLabs lets you enter a script and generate narration using an available synthetic voice. This can help with a tutorial, an ad, an audiobook sample, or a video you narrate off-camera.</p>
+<ol><li><strong>Prepare a short script.</strong> Write in sentences you would say aloud. For practice, use two paragraphs of your own text, around 60 words total.</li><li><strong>Choose a voice.</strong> Pick an available voice and listen for clarity, pace, language, and tone. If the clip will be published or sold, confirm the voice and account terms allow that use.</li><li><strong>Generate a paragraph at a time.</strong> This makes it easier to fix a name, a pause, or a line that sounds flat. Keep the same voice and settings across paragraphs for consistency.</li><li><strong>Listen before exporting.</strong> Check names, numbers, and emphasis. Spell out an abbreviation or change punctuation if it reads awkwardly, then regenerate that section. Listen to the clips together with your video or slides.</li></ol>
+<p><strong>Practice.</strong> Narrate a short tutorial you wrote. Listen once for meaning and once for pacing. Mark the exact sentence you would revise. Voice cloning and personalized digital-twin production are taught in the paid community.</p>
+</div>
+</section>
+<section class="chapter" id="agents-automation" aria-labelledby="agents-automation-title">
+  <header class="chapter-heading">
+    <div class="eyebrow"><span>Chapter 06</span><span>4 min read</span></div>
+    <h2 id="agents-automation-title">Use Agents and Automation</h2>
+  </header>
+  <div class="prose"><p>An <strong>AI agent</strong> can take a goal, use the tools it has permission to access, and decide among possible steps within the limits you set. An assistant might explain how to research competitors. With browsing or search tools, an agent could gather public sources, compare what they say, and prepare a report for you to inspect.</p>
+<figure class="visual-panel"><div class="visual-title">How a supervised agent works</div><ol class="flow-diagram">
+<li><strong>Give it a goal</strong><p>Describe the outcome and boundaries.</p></li><li><strong>Provide tools</strong><p>Allow access to relevant sources.</p></li><li><strong>Review its work</strong><p>Check evidence and unresolved items.</p></li><li><strong>Decide what happens</strong><p>Approve any action with consequences.</p></li>
+</ol><figcaption>Start with an agent that can research or draft and leaves important decisions to you.</figcaption></figure>
+<h3>Choose a workflow or an agent</h3>
+<p>A <strong>workflow</strong> follows a defined sequence. A form submission triggers an entry in a table and sends a standard confirmation. An <strong>agent</strong> can choose what to do next, such as identifying a support request, consulting the right policy, and deciding whether the case needs human attention. A workflow can include a model call, and an agent can run within a workflow. If the steps are predictable, a simple workflow is usually easier to test.</p>
+<div class="table-wrap" role="region" aria-label="Five beginner AI assistants" tabindex="0"><table><thead><tr><th scope="col">Assistant</th><th scope="col">Give it</th><th scope="col">Review its output for</th></tr></thead><tbody>
+<tr><th scope="row">Customer support</th><td>Approved FAQ, returns policy, and sample questions. Have it draft replies and flag cases the policy does not cover.</td><td>Made-up promises, sensitive details, and correct escalation.</td></tr>
+<tr><th scope="row">Content research</th><td>Your niche, audience, and public sources. Ask for topics with links and reasons they fit.</td><td>Relevance and whether the source backs up each idea.</td></tr>
+<tr><th scope="row">Interview prep</th><td>A shareable job description and your experience. Ask it to interview you one question at a time.</td><td>Feedback grounded in your actual answers and job requirements.</td></tr>
+<tr><th scope="row">Competitor research</th><td>Named competitors, public websites, and a comparison format.</td><td>Correct prices and dates, with links for anything you plan to use.</td></tr>
+<tr><th scope="row">Personal productivity</th><td>Your task list, deadlines, and available hours. Ask for a proposed order and rationale.</td><td>Missed dependencies, unrealistic time estimates, and priority trade-offs.</td></tr>
+</tbody></table></div>
+<p>Pick one job. Define the inputs, what a good answer looks like, what the assistant may access, and when it should stop and ask. You can prototype many of these jobs in a chat with sample information before connecting apps. Test three cases, including one with missing information. Add tools only when they solve a problem that the prototype could not.</p>
+<h3>Supervise browser agents</h3>
+<p>A browser agent uses a browser to navigate pages, click controls, and gather information. It could compare the total cost of products on several public pages and return a spreadsheet-ready table. It can also help you inspect your own dashboard or test a form. A page may contain stale information or text that tries to steer the assistant away from your instructions. Treat the page as a source of information and check any step that involves an account, a password, personal data, or a payment.</p>
+<blockquote class="guide-prompt"><span class="guide-prompt-label">Try a browser agent</span><p>Compare the three public product pages I list below. Make a table with the product, listed price, currency, delivery information, and source link. Mark anything you cannot verify. Stop and ask if a site requires login, payment, or personal details.<br>[Paste the product links.]</p></blockquote>
+<h3>Schedule a task you repeat</h3>
+<p>A <strong>scheduled task</strong> runs at a set time, once or on a recurring schedule, in an app that supports it. Use it for a weekday industry brief or a weekly job roundup. Name the time zone, time, cadence, where to look, and what report format you want. Check whether the scheduled run can access the sources you expect. Review the first report and the task controls so you can adjust or pause it.</p>
+<blockquote class="guide-prompt"><span class="guide-prompt-label">Example recurring brief</span><p>Every Monday at 8 a.m. Africa/Lagos time, summarize up to five entry-level tech support roles posted in the past seven days for my target location [location]. Use employer listings where possible and include the posting date, location, and application link. If no listings match, say so. Send me the roundup for review.</p></blockquote>
+<p><strong>Practice.</strong> Pick an activity you repeated last week. Write down the trigger, the output, and what needs approval. Decide whether fixed steps would handle the case or whether the task needs the assistant to choose among several next steps.</p>
+</div>
+</section>
+<section class="chapter" id="first-app" aria-labelledby="first-app-title">
+  <header class="chapter-heading">
+    <div class="eyebrow"><span>Chapter 07</span><span>4 min read</span></div>
+    <h2 id="first-app-title">Build Your First App</h2>
+  </header>
+  <div class="prose"><p><strong>Vibe coding</strong> is a way to build software by describing what you want in everyday language and iterating with an AI coding tool. You can use it to prototype an expense tracker, a personal website, or a habit tracker. You still own the choices about what the app should do and whether it works.</p>
+<h3>Start with a small habit tracker</h3>
+<p>Build a page for one person that stores habits in their own browser. In the first version, users can add a habit, mark it complete for today, and remove it. This gives you a working app you can test without needing accounts, a database, or real customer data. Browser storage means habits stay in that browser. Data may disappear if you clear site storage, and it will not follow you across devices.</p>
+<figure class="visual-panel"><div class="visual-title">From an idea to a shareable app</div><ol class="flow-diagram">
+<li><strong>Plan</strong><p>Describe one problem and the first version.</p></li><li><strong>Build</strong><p>Ask the tool to implement a small slice.</p></li><li><strong>Test and save</strong><p>Try real actions and commit the working code.</p></li><li><strong>Deploy</strong><p>Publish a preview and check the live result.</p></li>
+</ol><figcaption>Repeat the build and test steps whenever you change a feature.</figcaption></figure>
+<blockquote class="guide-prompt"><span class="guide-prompt-label">Start with this brief</span><p>Help me build a small habit tracker as a static website using HTML, CSS, and JavaScript. It should let me add a habit, mark or unmark it for today's local date, and remove it after confirmation. Keep habits and checkmarks in this browser between visits. Add clear labels and make the layout usable on a phone. Use sample data only. First outline the files, user actions, and manual test cases. Wait for me to approve the plan before writing code.</p></blockquote>
+<ol><li><strong>Review the plan.</strong> Ask what happens when input is empty, when you reload the page, and when the local date changes. Confirm the tool is solving the small personal use case.</li><li><strong>Build and open a preview.</strong> Use the coding tool's preview or follow its instructions to open the static page. Check the empty screen before adding a sample habit.</li><li><strong>Test each action.</strong> Add a habit, try a blank name, check and uncheck the habit, reload the page, and remove the habit. Check a narrow phone layout and try operating it with the keyboard. Test that a previous day's checkmark does not count for today.</li><li><strong>Fix one problem at a time.</strong> Describe what you did, what happened, and what you expected. Rerun the other tests after a change. A good-looking screen is only one part of a working app.</li></ol>
+<figure class="editorial-illustration"><img src="habit-tracker.webp" width="1240" height="826" alt="A paper-cut habit tracker and a checklist for testing its features." decoding="async"><figcaption>Test the same actions in your local preview and on the deployed site.</figcaption></figure>
+<h3>Save working versions with GitHub</h3>
+<p><strong>Git</strong> tracks changes to files. <strong>GitHub</strong> hosts Git projects online. A <strong>repository</strong> is the project and its history. A <strong>commit</strong> is a saved set of changes with a message explaining what you changed. A <strong>branch</strong> is a separate line of work where you can try changes before bringing them into your main version.</p>
+<p>Create a repository for the tracker, choose who can see it, and save the working files with a commit message such as “Add basic habit tracker.” You can use GitHub's browser tools for a few files or your coding tool's Git integration. Review the file list first and leave out passwords, API keys, and private information. Make another commit after each tested improvement. If a change breaks something, the history helps you see what changed and recover the earlier working code. Check the license before copying code from a public repository.</p>
+<h3>Publish a tested version with Vercel</h3>
+<p><strong>Deployment</strong> makes your app available at a web address. Platforms such as Vercel can import a compatible GitHub repository and deploy it. A preview lets you check your work at a shareable web address. Production is the version you intend people to use.</p>
+<ol><li>Make sure your starter project runs and its entry page is in the repository. Use only sample data for the first deployment.</li><li>Import the repository in Vercel. Check which project folder and build settings it detected. A plain static site and a framework project can need different settings.</li><li>Deploy the project and open the resulting URL. Test the same actions on the deployed app in a separate browser session. Confirm who can access the URL before sharing it.</li><li>After deployment, verify what triggers updates. A properly configured Git integration can deploy new changes from chosen branches. Make and test one small change before relying on that workflow.</li></ol>
+<p><strong>You're ready to finish when</strong> you can explain the problem your tracker solves, repeat the tests, identify the last working commit, and open the deployed page if you choose to publish it. An app that will handle customer data, logins, or payments needs a separate review of security, privacy, and reliability before launch.</p>
+</div>
+</section>
+<section class="chapter" id="next-project" aria-labelledby="next-project-title">
+  <header class="chapter-heading">
+    <div class="eyebrow"><span>Chapter 08</span><span>1 min read</span></div>
+    <h2 id="next-project-title">Choose Your Next Project</h2>
+  </header>
+  <div class="prose"><p>Use the same approach on a problem you understand. Speak to someone who experiences it, try the smallest version that would help, and watch how they use it.</p>
+<ul class="project-ideas"><li><strong>Budgeting app.</strong> See where everyday spending goes.</li><li><strong>Portfolio builder.</strong> Help a freelancer present their work in one place.</li><li><strong>Inventory tracker.</strong> Give a small business a quick view of stock.</li><li><strong>Study assistant.</strong> Turn class material into practice questions.</li><li><strong>Content planning dashboard.</strong> Organize creator ideas and drafts.</li></ul>
+<div class="callout community-note"><strong>Continue with Digital Tilda</strong><p>Join the paid Digital Twin Community for deeper lessons on using AI to create content, grow on social media, and monetize your skills.</p><p><a href="https://aimembership.io/c/digital-twin-community/about">Explore the Digital Twin Community</a></p></div>
+</div>
+</section>
+
+<section class="chapter appendix" id="sources" aria-labelledby="sources-title">
+  <header class="chapter-heading">
+    <div class="eyebrow"><span>Appendix</span><span>1 min read</span></div>
+    <h2 id="sources-title">Sources and Product Guides</h2>
+  </header>
+  <div class="prose">
+<p>Adapted from Digital Tilda's <em>30 Days of AI</em> challenge. The practice exercises and sample projects use illustrative information.</p>
+<p>Use these official references to check feature availability and get product-specific instructions. Account features, permissions, and interface labels can change.</p>
+<ul>
+<li>Language models and token limits. <a href="https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens">OpenAI on understanding and counting tokens</a></li>
+<li>Workspace organization and personalization. <a href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt">Projects in ChatGPT</a>, <a href="https://help.openai.com/en/articles/8590148-memory-in-chatgpt">Memory in ChatGPT</a>, and <a href="https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions">ChatGPT custom instructions</a></li>
+<li>Reusable procedures and external tools. <a href="https://support.claude.com/en/articles/12512176-what-are-skills">Claude Skills</a> and <a href="https://modelcontextprotocol.io/docs/getting-started/intro">Introduction to MCP</a></li>
+<li>Speech and video generation. <a href="https://elevenlabs.io/docs/overview/capabilities/text-to-speech">ElevenLabs text-to-speech</a>, <a href="https://deepmind.google/models/veo/">Google DeepMind Veo</a>, and <a href="https://runway.com/">Runway</a></li>
+<li>Recurring reports. <a href="https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt">Scheduled tasks in ChatGPT</a></li>
+<li>Version history and deployment. <a href="https://docs.github.com/en/get-started/using-github/hello-world">GitHub Hello World</a> and <a href="https://vercel.com/docs/git/vercel-for-github">Deploying GitHub projects with Vercel</a></li>
+</ul></div>
+</section>
+
+<section class="guide-promotion" aria-labelledby="guide-promotion-title">
+  <h2 id="guide-promotion-title">Keep creating with Digital Tilda</h2>
+  <div class="offers">
+    <p><a href="https://aimembership.io/c/digital-twin-community/about">Join my Digital Twin Community</a>Learn how to build a digital twin for your content and ask questions as you go.</p>
+    <p><a href="https://talkingcut.com/">Try TalkingCut</a>Use my AI video editor to cut your footage and add captions.</p>
+  </div>
+</section>
+<footer class="page-end"><a href="/guides/">← All guides</a><span>AI for Beginners by Digital Tilda</span><a href="#cover">Back to top ↑</a></footer>
+  </div>
+</main>
+<script>
+(() => {
+  const menu=document.querySelector('.menu-button'), sidebar=document.querySelector('.sidebar'), scrim=document.querySelector('.scrim');
+  const closeMenu=()=>{sidebar.classList.remove('open');scrim.classList.remove('visible');menu.setAttribute('aria-expanded','false');};
+  menu.addEventListener('click',()=>{const open=!sidebar.classList.contains('open');sidebar.classList.toggle('open',open);scrim.classList.toggle('visible',open);menu.setAttribute('aria-expanded',String(open));});
+  scrim.addEventListener('click',closeMenu);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape' && sidebar.classList.contains('open')){closeMenu();menu.focus();}});
+  sidebar.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
+    const wasOpen=sidebar.classList.contains('open');
+    closeMenu();
+    if(wasOpen){
+      const target=document.getElementById(link.hash.slice(1));
+      target?.setAttribute('tabindex','-1');
+      target?.focus({preventScroll:true});
+    }
+  }));
+  document.querySelector('.print-button').addEventListener('click',()=>window.print());
+  const sections=[...document.querySelectorAll('.chapter')], links=[...document.querySelectorAll('[data-section]')], bar=document.querySelector('.progress');
+  let ticking=false;
+  function update(){
+    const max=document.documentElement.scrollHeight-innerHeight;
+    bar.style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%';
+    let active='';for(const section of sections){if(section.getBoundingClientRect().top<=150)active=section.id;else break;}
+    links.forEach(a=>{if(a.dataset.section===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
+    ticking=false;
+  }
+  addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(update);ticking=true;}},{passive:true});
+  addEventListener('resize',()=>{if(innerWidth>800)closeMenu();update();});update();
+})();
+</script>
+</body></html>
