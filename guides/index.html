@@ -47,6 +47,15 @@
     .category-nav a { color:var(--accent); font-weight:700; text-decoration:none; }
     .category-nav a:hover { text-decoration:underline; }
     footer { padding:28px 0; border-top:1px solid var(--line); color:var(--muted); font-size:.85rem; }
+    .course-roadmap { grid-column:1/-1; }
+    .course-roadmap .card-art { background:#18212e; }
+    .course-roadmap .card-art img { object-fit:contain; }
+    @media(min-width:701px) {
+      #free-ai-courses .course-roadmap { display:grid; grid-template-columns:36% 1fr; align-items:center; }
+      .course-roadmap .card-art { height:100%; min-height:0; position:relative; }
+      .course-roadmap .card-art img { position:absolute; inset:0; }
+      .course-roadmap .card-body { padding:clamp(24px,3vw,42px); }
+    }
     #free-ai-courses { margin-bottom:58px; }
     #free-ai-courses .grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
     @media(max-width:850px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
@@ -80,13 +89,17 @@
     <p><a href="https://talkingcut.com/">Try TalkingCut</a>Use my AI video editor to cut your footage and add captions.</p>
   </div>
 </section>
-<div class="section-heading"><h2>Browse by topic</h2><p class="count">37 guides</p></div>
+<div class="section-heading"><h2>Browse by topic</h2><p class="count">38 guides</p></div>
     <div class="topic-grid">
       <a class="topic-card visual-card" href="/guides/claude/"><div class="card-art"><img src="/assets/covers/website-builder-960.webp" srcset="/assets/covers/website-builder-480.webp 480w, /assets/covers/website-builder-960.webp 960w, /assets/covers/website-builder-1440.webp 1440w" sizes="(max-width: 600px) calc(100vw - 32px), 550px" width="960" height="640" alt="" loading="lazy" decoding="async"></div><div class="card-body"><p class="eyebrow">18 guides</p><h2>Claude</h2><p>Explore Claude chat, Claude Code, prompts, content, websites and practical workflows.</p><span>Explore Claude guides →</span></div></a>
       <a class="topic-card visual-card" href="/guides/chatgpt/"><div class="card-art"><img src="/assets/covers/chat-toolkit-960.webp" srcset="/assets/covers/chat-toolkit-480.webp 480w, /assets/covers/chat-toolkit-960.webp 960w, /assets/covers/chat-toolkit-1440.webp 1440w" sizes="(max-width: 600px) calc(100vw - 32px), 550px" width="960" height="640" alt="" loading="lazy" decoding="async"></div><div class="card-body"><p class="eyebrow">11 guides</p><h2>ChatGPT</h2><p>Find ChatGPT prompts, settings, creative projects and connected workflows.</p><span>Explore ChatGPT guides →</span></div></a>
     </div>
-    <section id="free-ai-courses" aria-labelledby="course-title"><div class="section-heading"><h2 id="course-title">Free AI courses</h2><p class="count">4 courses available now</p></div>
+    <section id="free-ai-courses" aria-labelledby="course-title"><div class="section-heading"><h2 id="course-title">Free AI courses</h2><p class="count">1 roadmap and 4 courses</p></div>
     <div class="grid">
+      <a class="card visual-card course-roadmap" href="/guides/five-free-ai-engineering-courses/">
+        <div class="card-art"><img src="/guides/five-free-ai-engineering-courses/courses.jpg" width="1536" height="1024" alt="" loading="lazy" decoding="async"></div>
+        <div class="card-body"><p class="eyebrow">2027 learning roadmap</p><h3>5 Free AI Engineering Courses</h3><p>Start with Harvard’s CS50x and work up to building an AI agent. Follow the five courses in order and track each project on your study checklist.</p><span>Read the guide →</span></div>
+      </a>
       <a class="card" href="https://docs.google.com/document/d/1JScVPEcvf-errzsCFDp4Wd3fMPGhzLBNYWFysmYGYws/edit?tab=t.0" target="_blank" rel="noopener noreferrer"><p class="eyebrow">Available now</p><h3>ChatGPT for Beginners</h3><p>Start your first conversation with the updated 2026 guide and screenshots.</p><span>Open the course ↗</span></a>
       <a class="card" href="https://docs.google.com/document/d/1tAeZUKhhkCp6ExzsmkxcVlX1KTmIWMBI-8w8A01CADI/edit?tab=t.0#heading=h.t01gdyktpt7u" target="_blank" rel="noopener noreferrer"><p class="eyebrow">Available now</p><h3>Prompt Engineering Mastery</h3><p>Explore the free prompt engineering course in Google Docs.</p><span>Open the course ↗</span></a>
       <a class="card" href="https://docs.google.com/document/d/1YGs2TFa4YC-n45Ey_WMoovqyr3vVS_6vl9KmmMY_aDw/edit?tab=t.0" target="_blank" rel="noopener noreferrer"><p class="eyebrow">Available now</p><h3>Building AI Agents</h3><p>Explore the free AI agents course in Google Docs.</p><span>Open the course ↗</span></a>
